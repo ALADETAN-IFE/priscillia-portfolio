@@ -41,8 +41,6 @@ pnpm dev
 ```
 Open http://localhost:3333.
 
-*(On Windows networks with a local root CA, prefix Node/pnpm commands with `NODE_OPTIONS="--use-system-ca"` if TLS verification fails.)*
-
 ---
 
 ## Managing Projects (For the Portfolio Owner)
@@ -59,8 +57,8 @@ Open http://localhost:3333.
 ### Vercel (`portfolio/`)
 - **Root Directory:** `portfolio`
 - **Environment Variables:**
-  - `NEXT_PUBLIC_SANITY_PROJECT_ID` (`pqth86tg`)
-  - `NEXT_PUBLIC_SANITY_DATASET` (`production`)
+  - `NEXT_PUBLIC_SANITY_PROJECT_ID`
+  - `NEXT_PUBLIC_SANITY_DATASET`
   - `SANITY_REVALIDATE_SECRET` (matches the `x-sanity-secret` header in your Sanity webhook)
 
 ### Sanity Studio (`studio-figmora/`)
