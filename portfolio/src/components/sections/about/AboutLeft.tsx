@@ -53,7 +53,7 @@ const AboutLeft = () => {
         <motion.div variants={itemVariants}>
           <Typography variant="span" className="text-tertiary pr-1">
             I work across user research, wireframing, UI design and prototyping to
-            create products that is useful, accessible and easy to use. I'm always
+            create products that is useful, accessible and easy to use. I&apos;m always
             curious, open to learning and excited about building solutions that
             make a real impact.
           </Typography>

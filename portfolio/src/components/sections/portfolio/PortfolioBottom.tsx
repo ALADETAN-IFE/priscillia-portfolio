@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Typography } from "@/components/common";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,10 +76,14 @@ function resolveProjectTools(project: ProjectItem): { name: string; iconSrc?: st
 }
 
 const PortfolioBottom = ({ projects }: { projects: ProjectItem[] }) => {
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
+
   return (
     <div className="flex flex-col gap-6.75 w-full">
       {projects.map((project: ProjectItem, index: number) => {
         const tools = resolveProjectTools(project);
+        const key = project.id ?? project.title;
+        const isImageLoaded = Boolean(loadedImages[key]);
 
         return (
           <motion.div
@@ -100,13 +105,24 @@ const PortfolioBottom = ({ projects }: { projects: ProjectItem[] }) => {
                   : "flex-col md:flex-row justify-start"
               }`}
             >
-              <div className="overflow-hidden md:w-1/2 w-full flex items-center justify-center bg-gray-100 shadow-sm">
+              <div className="relative overflow-hidden md:w-1/2 w-full flex items-center justify-center bg-gray-100 shadow-sm">
+                {!isImageLoaded && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 animate-pulse bg-gray-200"
+                  />
+                )}
                 <Image
                   src={project.image}
                   alt={`${project.title.toLowerCase().replaceAll(" ", "-")}_icon`}
                   width={556}
                   height={384}
-                  className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  onLoad={() =>
+                    setLoadedImages((prev) => ({ ...prev, [key]: true }))
+                  }
+                  className={`w-full h-auto object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
+                    isImageLoaded ? "opacity-100" : "opacity-0"
+                  }`}
                   loading="eager"
                 />
               </div>
