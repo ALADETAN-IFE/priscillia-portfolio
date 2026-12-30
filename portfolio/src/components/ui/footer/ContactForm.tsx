@@ -27,8 +27,8 @@ const ContactForm = () => {
       type: "success",
       message: "Your email app is opening with your message.",
     });
+    window.location.href = `mailto:ijomahpriscilla@gmail.com?subject=${subject}&body=${body}`;
     setTimeout(() => {
-      window.location.href = `mailto:ijomahpriscilla@gmail.com?subject=${subject}&body=${body}`;
       setResponse(undefined);
     }, 2000);
   };
